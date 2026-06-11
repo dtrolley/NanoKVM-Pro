@@ -8,6 +8,7 @@ import * as storage from '@/lib/localstorage.ts';
 import { getSupportedVideoModes } from '@/lib/video.ts';
 import { client } from '@/lib/websocket.ts';
 import { videoModeAtom } from '@/jotai/screen.ts';
+import { useVisualViewport } from '@/hooks/useVisualViewport.ts';
 import { Head } from '@/components/head.tsx';
 
 import { Keyboard } from './keyboard';
@@ -23,6 +24,9 @@ export const Desktop = () => {
   const isBigScreen = useMediaQuery({ minWidth: 850 });
 
   const [videoMode, setVideoMode] = useAtom(videoModeAtom);
+
+  // Track the iOS visual viewport so layout follows the on-screen keyboard.
+  useVisualViewport();
 
   useEffect(() => {
     client.connect();

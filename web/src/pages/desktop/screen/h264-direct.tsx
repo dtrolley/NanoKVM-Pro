@@ -54,7 +54,7 @@ export const H264Direct = () => {
   }, []);
 
   return (
-    <div className="flex h-screen w-screen items-start justify-center xl:items-center">
+    <div className="flex h-[var(--app-height,100dvh)] w-screen items-start justify-center xl:items-center">
       <canvas
         id="screen"
         ref={canvasRef}
