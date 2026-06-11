@@ -11,6 +11,8 @@ import { router } from './router';
 import './i18n';
 import './assets/styles/index.css';
 
+import * as storage from './lib/localstorage.ts';
+
 const renderApp = () => {
   const themeConfig = {
     algorithm: theme.darkAlgorithm,
@@ -47,10 +49,12 @@ const renderApp = () => {
 };
 
 if (import.meta.env.MODE === 'mocked') {
+  // Standalone UI demo against a mocked backend: there is no WebRTC/WS backend,
+  // so force the MJPEG screen (which the handlers serve a placeholder for) and
+  // start MSW before the first render so initial requests are intercepted.
+  storage.setVideoMode('mjpeg');
   const { worker } = await import('./mocks/browser');
-  worker.start().then(() => {
-    return renderApp();
-  });
+  await worker.start({ onUnhandledRequest: 'bypass' });
 }
 
 renderApp();
