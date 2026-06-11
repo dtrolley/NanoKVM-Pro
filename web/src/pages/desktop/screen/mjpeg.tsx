@@ -12,11 +12,11 @@ export const Mjpeg = () => {
   const mouseStyle = useAtomValue(mouseStyleAtom);
 
   return (
-    <div className="flex h-screen w-screen items-start justify-center xl:items-center">
+    <div className="flex h-[var(--app-height,100dvh)] w-screen items-start justify-center xl:items-center">
       <Image
         id="screen"
         className={clsx(
-          'block max-h-screen min-h-[50vh] min-w-[50vw] select-none object-scale-down',
+          'block max-h-[var(--app-height,100dvh)] min-h-[50vh] min-w-[50vw] select-none object-scale-down',
           mouseStyle
         )}
         style={{ transform: `scale(${videoParameters.scale})` }}

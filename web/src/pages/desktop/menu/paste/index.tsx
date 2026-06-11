@@ -1,14 +1,18 @@
 import { ChangeEvent, useRef, useState } from 'react';
-import { Button, Input, Modal, type InputRef } from 'antd';
-import clsx from 'clsx';
+import { Button, Input, Modal, Tooltip, type InputRef } from 'antd';
 import { useSetAtom } from 'jotai';
-import { ClipboardIcon } from 'lucide-react';
+import { ClipboardPasteIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { paste } from '@/api/hid';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 
 const { TextArea } = Input;
+
+// iOS Safari blocks programmatic clipboard reads outside a trusted gesture, so
+// this is best-effort only — the manual paste field is always available.
+const canReadClipboard =
+  typeof navigator !== 'undefined' && !!navigator.clipboard?.readText;
 
 export const Paste = () => {
   const { t } = useTranslation();
@@ -26,6 +30,23 @@ export const Paste = () => {
     const value = e.target.value;
     setStatus(isASCII(value) ? '' : 'error');
     setInputValue(value);
+  }
+
+  function readClipboard() {
+    if (!canReadClipboard) return;
+
+    navigator.clipboard
+      .readText()
+      .then((text) => {
+        setStatus(isASCII(text) ? '' : 'error');
+        setInputValue(text);
+        setErrMsg('');
+      })
+      .catch(() => {
+        // Blocked (typical on iOS Safari) — fall back to manual paste.
+        setErrMsg(t('keyboard.clipboardDenied'));
+        inputRef.current?.focus();
+      });
   }
 
   function submit() {
@@ -68,15 +89,14 @@ export const Paste = () => {
 
   return (
     <>
-      <div
-        className={clsx(
-          'flex cursor-pointer select-none items-center space-x-2 rounded py-1 pl-2 pr-5 hover:bg-neutral-700/70'
-        )}
-        onClick={() => setIsModalOpen(true)}
-      >
-        <ClipboardIcon size={18} />
-        <span>{t('keyboard.paste')}</span>
-      </div>
+      <Tooltip title={t('keyboard.paste')} mouseEnterDelay={0.6} placement="bottom">
+        <div
+          className="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded text-neutral-300 hover:bg-neutral-700/80 hover:text-white"
+          onClick={() => setIsModalOpen(true)}
+        >
+          <ClipboardPasteIcon size={18} />
+        </div>
+      </Tooltip>
 
       <Modal
         open={isModalOpen}
@@ -101,7 +121,10 @@ export const Paste = () => {
 
         {errMsg && <div className="pt-1 text-sm text-red-500">{errMsg}</div>}
 
-        <div className="flex justify-center py-3">
+        <div className="flex justify-center space-x-3 py-3">
+          {canReadClipboard && (
+            <Button onClick={readClipboard}>{t('keyboard.readClipboard')}</Button>
+          )}
           <Button type="primary" loading={isLoading} htmlType="submit" onClick={submit}>
             {t('keyboard.submit')}
           </Button>

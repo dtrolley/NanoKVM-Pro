@@ -368,7 +368,7 @@ export const H264Webrtc = () => {
 
   return (
     <Spin size="large" tip="Loading" spinning={isLoading}>
-      <div className="flex h-screen w-screen items-start justify-center xl:items-center">
+      <div className="flex h-[var(--app-height,100dvh)] w-screen items-start justify-center xl:items-center">
         <video
           id="screen"
           ref={videoRef}

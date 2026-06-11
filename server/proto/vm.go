@@ -101,6 +101,14 @@ type GetSSHStateRsp struct {
 	Enabled bool `json:"enabled"`
 }
 
+type GetSSLStateRsp struct {
+	Enabled bool `json:"enabled"`
+}
+
+type SetSSLReq struct {
+	Enabled bool `json:"enabled" validate:"omitempty"`
+}
+
 type GetMouseJigglerRsp struct {
 	Enabled bool   `json:"enabled"`
 	Mode    string `json:"mode"`

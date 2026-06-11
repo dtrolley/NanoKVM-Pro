@@ -115,6 +115,8 @@ const en = {
       paste: 'Paste',
       tips: 'Only standard keyboard letters and symbols are supported',
       placeholder: 'Please input',
+      readClipboard: 'Read clipboard',
+      clipboardDenied: 'Could not read the clipboard. Please paste the text manually.',
       submit: 'Submit',
       virtual: 'Keyboard',
       shortcut: {
@@ -415,6 +417,19 @@ const en = {
         ssh: {
           description: 'Enable SSH remote access',
           tip: 'Set a strong password before enabling (Account - Change Password)'
+        },
+        ssl: {
+          title: 'SSL (HTTPS)',
+          description: 'Serve the web interface over HTTPS',
+          tip: 'Disabling SSL serves the web interface over plain HTTP, which avoids self-signed certificate warnings but is unencrypted. Use only on a trusted local network. Some browser features (clipboard read, microphone) require HTTPS.',
+          enableTitle: 'Enable SSL?',
+          disableTitle: 'Disable SSL?',
+          enableConfirm:
+            'The web service will restart and you will be reconnected over HTTPS. This may take a few seconds.',
+          disableConfirm:
+            'The web service will restart over plain HTTP (unencrypted) and you will be reconnected automatically. This may take a few seconds.',
+          okBtn: 'Ok',
+          cancelBtn: 'Cancel'
         },
         advanced: 'Advanced Settings',
         staticIp: {

@@ -11,6 +11,7 @@ import { MouseJiggler } from './mouse-jiggler.tsx';
 import { Oled } from './oled.tsx';
 import { Reboot } from './reboot.tsx';
 import { Ssh } from './ssh.tsx';
+import { Ssl } from './ssl.tsx';
 import { VirtualDevices } from './virtual-devices';
 import { Wifi } from './wifi.tsx';
 
@@ -24,6 +25,7 @@ export const Device = () => {
 
       <div className="flex flex-col space-y-8">
         <Ssh />
+        <Ssl />
         <Mdns />
         <HdmiCapture />
         <HdmiPassthrough />

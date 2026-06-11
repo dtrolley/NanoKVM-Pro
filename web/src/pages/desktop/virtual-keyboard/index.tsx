@@ -205,6 +205,8 @@ export const VirtualKeyboard = () => {
             'fixed bottom-0 left-0 right-0 z-[999] mx-auto overflow-hidden rounded bg-white outline-none',
             isBigScreen ? 'w-[820px]' : 'w-[650px]'
           )}
+          // Ride above any on-screen keyboard / browser inset on iOS Safari.
+          style={{ bottom: 'var(--app-keyboard-inset, 0px)' }}
         >
           <Drawer.Title className="m-0">
             <div className="flex items-center justify-between px-3 py-2">
