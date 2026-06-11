@@ -18,6 +18,7 @@ import { Keyboard } from './keyboard';
 import { Microphone } from './microphone';
 import { Mouse } from './mouse';
 import { Collapse, Expand } from './operations';
+import { Paste } from './paste';
 import { Power } from './power';
 import { Screen } from './screen';
 import { Script } from './script';
@@ -111,6 +112,7 @@ export const Menu = () => {
 
             <Keyboard />
             <Mouse />
+            <Paste />
             <Divider type="vertical" />
 
             {isEnabled('image') && <Image />}

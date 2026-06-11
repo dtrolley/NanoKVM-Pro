@@ -115,6 +115,8 @@ const en = {
       paste: 'Paste',
       tips: 'Only standard keyboard letters and symbols are supported',
       placeholder: 'Please input',
+      readClipboard: 'Read clipboard',
+      clipboardDenied: 'Could not read the clipboard. Please paste the text manually.',
       submit: 'Submit',
       virtual: 'Keyboard',
       shortcut: {
