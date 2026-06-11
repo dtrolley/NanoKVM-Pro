@@ -81,6 +81,16 @@ export function disableSSH() {
   return http.post('/api/vm/ssh/disable');
 }
 
+// get SSL (HTTPS) state
+export function getSSLState() {
+  return http.get('/api/vm/ssl');
+}
+
+// enable/disable SSL (HTTPS)
+export function setSSL(enabled: boolean) {
+  return http.post('/api/vm/ssl', { enabled });
+}
+
 // get mouse jiggler
 export function getMouseJiggler() {
   return http.get('/api/vm/mouse-jiggler');

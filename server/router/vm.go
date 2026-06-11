@@ -43,6 +43,9 @@ func vmRouter(r *gin.Engine) {
 	api.POST("/vm/ssh/enable", service.EnableSSH)   // enable SSH
 	api.POST("/vm/ssh/disable", service.DisableSSH) // disable SSH
 
+	api.GET("/vm/ssl", service.GetSSLState) // get SSL (HTTPS) state
+	api.POST("/vm/ssl", service.SetSSL)     // enable/disable SSL (HTTPS)
+
 	api.GET("/vm/edid", service.GetEdid)                  // get current EDID
 	api.POST("/vm/edid", service.SwitchEdid)              // switch EDID
 	api.POST("/vm/edid/upload", service.UploadEdid)       // upload EDID
